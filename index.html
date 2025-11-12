@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>DanilplayGames</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <audio id="homaAudio" loop>
+    <source src="{{ url_for('static', filename='music/хома.mp3') }}" type="audio/mpeg">
+  </audio>
+
+  <header>
+    <div class="header-content">
+      <div class="text">
+        <h1>DanilplayGames Compation</h1>
+        <p>Игровая студия от DanilPlay — хорроры, эмоции и музыка 💀🎵</p>
+      </div>
+      <img src="{{ url_for('static', filename='images/лого.jpg') }}" alt="DanilplayGames" class="logo-right">
+    </div>
+  </header>
+
+  <section class="games">
+    <div class="game-card">
+      <img src="{{ url_for('static', filename='images/luntik.png') }}" alt="5 ночей с Лунтиком">
+      <div class="game-info">
+        <h2>5 ночей с Лунтиком</h2>
+        <p>Выдержи пять ночей с Лунтиком и спаси офис от кошмаров.</p>
+        <a href="{{ url_for('static', filename='games/fnalun-security-office.exe') }}" download class="btn btn-primary">⬇ Скачать игру</a>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <img src="{{ url_for('static', filename='images/moonzy.png') }}" alt="Moonzy-X Remake">
+      <div class="game-info">
+        <h2>Moonzy-X Remake</h2>
+        <p>Переосмысление классики. Новые ужасы, новая атмосфера.</p>
+        <a href="https://drive.google.com/drive/folders/1cea_u6WnFIgh8Q0ua4SMq9B45T4ZKd4U" target="_blank" class="btn btn-secondary">🌙 Скачать с Игру с Google Drive</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="music-controls">
+    <button id="playBtn" class="btn-music">🎧 Слушать песню Хома</button>
+    <a href="{{ url_for('static', filename='music/хома.mp3') }}" download class="btn-download">⬇ Скачать песню</a>
+  </div>
+
+  <footer>
+    © 2025 DanilplayGames |
+    <a href="https://www.youtube.com/@DanilplaygamesOffical" target="_blank">YouTube</a> •
+    <a href="https://t.me/OfficalDanilPlayGames" target="_blank">Telegram</a>
+    <br><br>
+    <span class="author">Сайт создан Данилом Бойко Олександровичем</span>
+  </footer>
+
+  <script>
+    const audio = document.getElementById('homaAudio');
+    const playBtn = document.getElementById('playBtn');
+    let playing = false;
+    audio.volume = 0.3;
+
+    playBtn.addEventListener('click', () => {
+      if (!playing) {
+        audio.play();
+        playBtn.textContent = "⏸ Остановить песню";
+      } else {
+        audio.pause();
+        playBtn.textContent = "🎧 Слушать песню Хома";
+      }
+      playing = !playing;
+    });
+  </script>
+</body>
+</html>
